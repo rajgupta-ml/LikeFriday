@@ -1,4 +1,4 @@
-import { getGoogleApiInstance } from "@/helper.ts/googleApi";
+import { getGoogleApiInstance } from "@/helper/googleApi";
 import { NextRequest, NextResponse } from "next/server";
 
 
