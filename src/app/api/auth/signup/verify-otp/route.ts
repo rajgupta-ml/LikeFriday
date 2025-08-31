@@ -1,10 +1,10 @@
-import { PrismaClient } from "@/generated/prisma";
 import { prisma } from "@/helper/prismaClient";
 import { otpSignupSchema } from "@/schema/zod";
 import { TOTP } from "@/store/totp.store";
 import { NextRequest } from "next/server";
 import { sign } from "jsonwebtoken";
 import { cookies} from "next/headers";
+import crypto from "node:crypto"
 
 export async function POST(request: NextRequest) {
     const body = await request.json();
@@ -36,7 +36,9 @@ export async function POST(request: NextRequest) {
     }
 
     try {
-        const hshPassword = await Bun.password.hash(data.password);
+
+
+        const hshPassword = crypto.createHash("sha256").update(data.password).digest("hex");
         // Save it to the db
         await prisma.user.create({
             data: {
@@ -52,7 +54,6 @@ export async function POST(request: NextRequest) {
         return new Response(
             JSON.stringify({
                 success: true,
-                
                 status: 200,
             }),
             {

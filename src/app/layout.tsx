@@ -1,7 +1,6 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
 
+import "./globals.css";
+import {Toaster} from "@/components/ui/sonner"
 
 
 export default function RootLayout({
@@ -15,6 +14,8 @@ export default function RootLayout({
         className={`font-sans antialiased`}
       >
         {children}
+        <Toaster></Toaster>
+
       </body>
     </html>
   );
