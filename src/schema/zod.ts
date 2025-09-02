@@ -15,3 +15,8 @@ export const otpSignupSchema = z.object({
         .length(6, { message: "OTP must be exactly 6 digits." })
 })
 
+
+export const userSigninSchema = z.object({
+    email: z.email({error: "Please enter a valid email address."}),
+    password: z.string().min(6, {error: "Password must be at least 6 characters long." })
+})
