@@ -22,9 +22,7 @@ const OTP = ({email, password} : {email : string, password : string}) => {
 
 
   return (
-    <div className='w-[40%] '>
-
-
+    <div className=''>
         <div className='flex flex-col items-center justify-center '>
             <h1 className='text-xl font-bold'>Verification Code</h1>
             <p className='text-sm text-muted-foreground mt-2 mb-3'>We have sent the verification code to your email</p>
