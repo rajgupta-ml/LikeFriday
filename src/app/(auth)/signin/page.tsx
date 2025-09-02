@@ -8,11 +8,8 @@ import { toast } from 'sonner'
 import AuthForm from '../_component/AuthForm'
 
 const page = () => {
-
-
-    const [email, setEmail] = useState<string>();
-    const [password,  setPassword] = useState<string>(); 
-    const handleLogin = async() => {
+ 
+    const handleLogin = async(email :string, password : string) => {
         try {
             const reponse =  await axios.post("/api/auth/signin", {email, password})
             if(reponse.data.success){
