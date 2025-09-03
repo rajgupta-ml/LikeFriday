@@ -1,9 +1,11 @@
-import React from 'react'
+import React from "react";
+import { Dashboard } from "./_components/dashboard";
 
-const page = () => {
+function page() {  
   return (
-    <div>page</div>
-  )
+      <Dashboard />
+
+  );
 }
 
 export default page

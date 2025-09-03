@@ -1,17 +1,19 @@
 import { Button } from '@/components/ui/button';
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from '@/components/ui/input-otp'
 import axios, { AxiosError } from 'axios';
+import { useRouter } from 'next/navigation';
 import React, { useEffect, useState } from 'react'
 import { toast } from 'sonner';
 
 const OTP = ({email, password} : {email : string, password : string}) => {
   const [otp, setOtp] = useState<string>();
-
+  const router = useRouter();
   const handleOTPSubmit = async() => {
     try {
         const response =  await axios.post("/api/auth/signup/verify-otp", {email, password, otp})
         if(response.data.success){
-          toast(`An OTP has been sent to your email ${email}`)
+          toast(`Your OTP has been Verifed ${email}`)
+          router.push("/dashboard")
         }
       } catch (error) {
         if(error instanceof AxiosError) {

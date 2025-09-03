@@ -15,6 +15,16 @@ datasource db {
 }
 
 
+enum Provider {
+  GMAIL
+  MICROSOFT
+}
+
+enum Connection {
+  CONNECTED
+  DISCONNECTED
+}
+
 model User { 
   id   Int  @id @default(autoincrement())
   email String @unique
@@ -26,15 +36,8 @@ model User {
 model Integration {
   id  Int @id @default(autoincrement())
   user User @relation(fields: [userId], references: [id])
-  token Tokens[] 
+  provider Provider @default(GMAIL) 
+  connection Connection @default(DISCONNECTED)
   userId Int
 }
 
-
-model Tokens {
-  id  Int @id @default(autoincrement())
-  token String
-  refreshToken String?
-  integration Integration @relation(fields: [integrationId], references: [id])
-  integrationId Int
-}
