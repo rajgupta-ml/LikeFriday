@@ -20,6 +20,8 @@ enum Provider {
   MICROSOFT
 }
 
+
+
 enum Connection {
   CONNECTED
   DISCONNECTED
@@ -36,8 +38,18 @@ model User {
 model Integration {
   id  Int @id @default(autoincrement())
   user User @relation(fields: [userId], references: [id])
-  provider Provider @default(GMAIL) 
+  provider Provider @default(GMAIL)
   connection Connection @default(DISCONNECTED)
+  token Token[]
   userId Int
+}
+
+
+model Token {
+  id  Int @id @default(autoincrement())
+  token String
+  refreshToken String?
+  integration Integration @relation(fields: [integrationId], references: [id])
+  integrationId Int
 }
 
