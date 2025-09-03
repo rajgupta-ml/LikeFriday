@@ -1,5 +1,5 @@
 import { getGoogleApiInstance } from "@/helper/googleApi";
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest} from "next/server";
 
 
 
@@ -12,7 +12,8 @@ export async function GET(request: NextRequest) {
     ];
 
     const url = oauthClient.generateAuthUrl({
-        scope: scopes
+        scope: scopes,
+        access_type : "offline"
     });
 
     return new Response(url, {

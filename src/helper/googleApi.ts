@@ -7,11 +7,12 @@ export function getGoogleApiInstance() : OAuth2Client{
     if(!oauthClient) {
         const clientId = process.env.GMAIL_CLIENT_ID!;
         const clientSecret = process.env.GMAIL_CLIENT_SECRET!;
-        const redirectURI = "http://localhost:3000/api/auth/callback/google";
+        const redirectURI = "http://localhost:3000/api/integrations/google/callback";
         oauthClient  = new google.auth.OAuth2(
             clientId,
             clientSecret,
-            redirectURI
+            redirectURI,
+
         );
     }
     return oauthClient

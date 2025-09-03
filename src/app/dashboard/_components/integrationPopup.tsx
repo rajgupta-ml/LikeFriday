@@ -11,29 +11,49 @@ import axios from "axios"
 type Step = "provider" | "permissions" | "success"
 
 export interface IntegrationPopupProps {
+  email : string
   className?: string
 }
 
-export function IntegrationPopup({ className }: IntegrationPopupProps) {
+export function IntegrationPopup({ className, email }: IntegrationPopupProps) {
 
   const [open, setOpen] = useState(true);
   const [step, setStep] = useState<Step>("provider")
   const [isConnecting, setIsConnecting] = useState(false)
   const [connected, setConnected] = useState(false)
   const url = useRef("")
-  // Reset flow each time popup opens
   useEffect(() => {
     if (open) {
-      setStep("provider")
-      setIsConnecting(false)
-      setConnected(false)
+        setStep("provider")
+        setIsConnecting(false)
+        setConnected(false)
     }
   }, [open])
+
+
+  const handlePooling = () => {
+    const interval = setInterval(async () => {
+    const response = await axios.get(`/api/integrations/status?provider=gmail&email=${email}`)
+    if(response.status === 200) {
+        setConnected(true)
+        setStep("success");
+        setIsConnecting(false)
+        clearInterval(interval)
+        return;
+      }
+    }, 1000)
+
+    setTimeout(() => {
+      clearInterval(interval)
+    }, 60 * 1000)
+
+
+  }
 
   const handleConnectGmail = async () => {
     setIsConnecting(true)
     try {
-      url.current = await axios.get("/api/integrations/google")
+      url.current = (await axios.get("/api/integrations/google")).data; 
       setStep("permissions")
     } catch (e) {
       console.error("[v0] Gmail connect error:", e)
@@ -45,9 +65,10 @@ export function IntegrationPopup({ className }: IntegrationPopupProps) {
   const handleGrantPermissions = async () => {
     setIsConnecting(true)
     try {
-      
-      setConnected(true)
-      setStep("success")
+        if(url.current){
+          window.open(url.current, "_blank", "width=500,height=600");
+        }
+        handlePooling();
     } finally {
       setIsConnecting(false)
     }

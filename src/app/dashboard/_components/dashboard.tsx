@@ -2,6 +2,8 @@ import { prisma } from "@/helper/prismaClient";
 import { cookies } from "next/headers";
 import jwt from "jsonwebtoken"
 import { IntegrationPopup } from "./integrationPopup";
+import { getEmailFromCookies } from "@/helper/cookies";
+import { email } from "zod";
 
 
 
@@ -21,19 +23,17 @@ const getIntegration = async (email  :string) => {
 
 
 export const Dashboard = async () => {
-   
-    const cookieStore = await cookies()
-    const token = cookieStore.get("token")?.value;
-    const {email} = jwt.decode(token!) as {email : string, iat : number, exp : number};
-    const integration = await getIntegration(email)
-
-
-    if(integration === 0){
-        return (
-            <IntegrationPopup></IntegrationPopup>
-        )
-
+    const userDetails = await getEmailFromCookies() 
+    if(userDetails) {
+      const integration = await getIntegration(userDetails.email)
+      if(integration === 0){
+          return (
+              <IntegrationPopup email = {userDetails.email}></IntegrationPopup>
+          )
+      }
     }
+
+
     return (
       <div className="flex flex-1">
         <div className="flex h-full w-full flex-1 flex-col gap-2 rounded-tl-2xl border border-neutral-200 bg-white p-2 md:p-10 dark:border-neutral-700 dark:bg-neutral-900">
