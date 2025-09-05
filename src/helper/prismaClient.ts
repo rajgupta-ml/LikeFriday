@@ -10,7 +10,7 @@ const globalForPrisma = global as unknown as {
 export const prisma : PrismaClient =
     globalForPrisma.prisma ||
     new PrismaClient({
-    log: ['query', 'error', 'warn'],
+    log: [ 'error'],
     });
 
 if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma;

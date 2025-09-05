@@ -39,17 +39,22 @@ model Integration {
   id  Int @id @default(autoincrement())
   user User @relation(fields: [userId], references: [id])
   provider Provider @default(GMAIL)
+  providerEmail String
   connection Connection @default(DISCONNECTED)
-  @@unique([userId, provider])
   token Token[]
   userId Int
+  @@unique([providerEmail])
 }
 
 
 model Token {
   id  Int @id @default(autoincrement())
   token String
+  scope String?
   refreshToken String?
+  expiry_date BigInt?
+  token_type String? 
+  id_token String? 
   integration Integration @relation(fields: [integrationId], references: [id])
   integrationId Int
 }

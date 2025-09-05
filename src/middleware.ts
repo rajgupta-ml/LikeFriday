@@ -33,6 +33,6 @@ export const config = {
     runtime : "nodejs",
     matcher: [
 
-    '/((?!_next/static|_next/image|favicon.ico|api/auth|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|css|js)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|api/auth|.*|api/integration/google/webhook|\\.(?:svg|png|jpg|jpeg|gif|webp|ico|css|js)$).*)',
 ],
 }
